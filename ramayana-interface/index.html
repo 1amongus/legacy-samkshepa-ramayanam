@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>सङ्क्षेपरामायणम् - Saṅkṣēpa Rāmāyaṇam</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; font-family: sans-serif; }
+        .container { display: flex; flex-direction: column; height: 100vh; }
+        .nav-bar {
+            background: #2c3e50;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #34495e;
+        }
+        .nav-bar label { color: #ecf0f1; font-size: 14px; font-weight: bold; }
+        .nav-bar a {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nav-bar a:hover { background: #2980b9; }
+        .nav-bar a.active { background: #e74c3c; }
+        .main-area { display: flex; flex: 1; overflow: hidden; }
+        .left-panel { width: 30%; min-width: 280px; border-right: 2px solid #bdc3c7; overflow: auto; }
+        .right-panel { flex: 1; overflow: hidden; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .tail-bar { background: #BFEFFF; text-align: center; padding: 4px; font-size: 12px; border-top: 1px solid #ccc; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <label>Select Part:</label>
+            <a href="#" onclick="loadSection(1)" id="nav1" class="active">1</a>
+            <a href="#" onclick="loadSection(2)" id="nav2">2</a>
+            <a href="#" onclick="loadSection(3)" id="nav3">3</a>
+            <a href="#" onclick="loadSection(4)" id="nav4">4</a>
+            <a href="#" onclick="loadSection(5)" id="nav5">5</a>
+            <a href="#" onclick="loadSection(6)" id="nav6">6</a>
+            <a href="#" onclick="loadSection(7)" id="nav7">7</a>
+            <a href="#" onclick="loadSection(8)" id="nav8">8</a>
+            <a href="#" onclick="loadSection(9)" id="nav9">9</a>
+        </div>
+        <div class="main-area">
+            <div class="left-panel">
+                <iframe name="sloka" id="slokaFrame" src="sloka_infrm.htm"></iframe>
+            </div>
+            <div class="right-panel">
+                <iframe name="anusaaraka" id="anusaarakaFrame" src="anusaaraka/1.html"></iframe>
+            </div>
+        </div>
+        <div class="tail-bar">
+            साभारः - राष्ट्रियसंस्कृतसंस्थानम्, नवदेहली | Department of Sanskrit Studies, University of Hyderabad
+        </div>
+    </div>
+
+    <script>
+    var slokaFiles = [
+        'sloka_infrm.htm', 'sloka2_infrm.html', 'sloka3_infrm.html',
+        'sloka4_infrm.html', 'sloka5_infrm.html', 'sloka6_infrm.html',
+        'sloka7_infrm.html', 'sloka8_infrm.html', 'sloka9_infrm.html'
+    ];
+    var currentSection = 1;
+
+    function loadSection(n) {
+        currentSection = n;
+        document.getElementById('slokaFrame').src = slokaFiles[n-1];
+        document.getElementById('anusaarakaFrame').src = 'anusaaraka/' + n + '.html';
+        // Update active nav
+        for (var i = 1; i <= 9; i++) {
+            document.getElementById('nav' + i).className = (i === n) ? 'active' : '';
+        }
+        return false;
+    }
+    </script>
+</body>
+</html>
+
